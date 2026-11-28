@@ -1,6 +1,8 @@
-// Clean-Sharpe paper bot: small equal stakes, fast exits, hourly Sharpe first.
-// The grader runs `node /bot/main.ts`; the strategy lives in strategy.ts and
-// the SDK shim is the kit's sdk/ts/makefun-bot.ts, vendored byte for byte.
+// Pump.fun Sharpe Sprint paper bot: main.ts is the entrypoint the grader
+// runs (`node /bot/main.ts`). It wires the strategy in strategy.ts into the
+// replay shim (vendor/makefun-bot.ts, vendored byte for byte from the kit),
+// which speaks agent-fun/replay/v2 on stdin/stdout: hello, one batch per
+// slot, one reply carrying the batch's orders.
 
 import { runBot } from './vendor/makefun-bot.ts';
 import { createStrategy, DEFAULT_PARAMS } from './strategy.ts';
